@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Container Escape 3D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-item" id="score">TOKENS: 0/10</div>
+    <div class="hud-item" id="lives">LIVES: &#9829;&#9829;&#9829;</div>
+    <div class="hud-item" id="timer">TIME: 0.0s</div>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="screen">
+    <h1>CONTAINER ESCAPE</h1>
+    <p class="subtitle">3D</p>
+    <div class="instructions">
+      <p>Collect all <span class="token">data tokens</span> to escape the container.</p>
+      <p>Avoid the <span class="firewall">firewalls</span> or you'll lose a life!</p>
+      <p class="controls">WASD / Arrow Keys to move</p>
+    </div>
+    <button id="start-btn">START GAME</button>
+  </div>
+
+  <!-- Win Screen -->
+  <div id="win-screen" class="screen hidden">
+    <h1>ESCAPED!</h1>
+    <p>You collected all tokens in <span id="final-time">0s</span></p>
+    <button class="restart-btn" onclick="restartGame()">PLAY AGAIN</button>
+  </div>
+
+  <!-- Lose Screen -->
+  <div id="lose-screen" class="screen hidden">
+    <h1>GAME OVER</h1>
+    <p>You were caught by the firewall.</p>
+    <button class="restart-btn" onclick="restartGame()">TRY AGAIN</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
